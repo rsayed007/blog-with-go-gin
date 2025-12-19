@@ -19,9 +19,12 @@ func main() {
 			"message": "pong",
 		})
 	})
-	//router.GET("/", contollers.PostCreate)
+
 	router.POST("/post", contollers.PostCreate)
 	router.GET("/posts", contollers.PostData)
+	router.GET("/post/:id", contollers.GetPostByID)
+	router.PUT("/post/:id", contollers.UpdatePost)
+	router.DELETE("/post/:id", contollers.DeletePost)
 
-	router.Run() // listens on 0.0.0.0:8080 by default
+	router.Run()
 }
